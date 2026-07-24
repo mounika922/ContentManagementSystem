@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: cms-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb+srv://mounikabarla123_db_user:fQ2gsrzj8zxrZt8z@cluster0.ingigao.mongodb.net/?appName=Cluster0
+      - JWT_SECRET=mysupersecretkey
+
+  frontend:
+    build: ./frontend
+    container_name: cms-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
